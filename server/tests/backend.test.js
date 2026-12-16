@@ -389,7 +389,7 @@ test('qualification queries retain the exact URL ID and return 404 only for miss
   t.mock.method(Qualification, 'findById', async requestedId => { assert.equal(requestedId, id); return found; });
   t.mock.method(Qualification, 'findByIdAndUpdate', async (requestedId, body, options) => {
     assert.equal(requestedId, id);
-    assert.deepEqual(options, { new: true, runValidators: true });
+    assert.deepEqual(options, { returnDocument: 'after', runValidators: true });
     return found;
   });
   for (const exists of [true, false]) {

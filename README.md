@@ -92,6 +92,23 @@ Runtime and browser tests override the database name with a unique comp229a3t_..
 
 ## Submission and GitHub
 
+### Lab 4 production deployment
+
+In Render, choose **New > Web Service** and connect this repository at the `lab4-render` branch with the repository root as the service root. Create a separate service for the portfolio so the Incident Tracker keeps using its existing service.
+
+| Render setting | Value |
+| --- | --- |
+| Runtime | Node |
+| Build command | `npm ci --omit=dev && npm --prefix client ci --include=dev && npm run build` |
+| Start command | `npm start` |
+| Health check path | `/` |
+
+Set `NODE_ENV` to `production` and `NODE_VERSION` to `24.21.0`. Render supplies `PORT`. Set `MONGODB_URI` and `JWT_SECRET` in the service's environment. The Atlas connection should select a dedicated portfolio database. Add this Render service's outbound IP ranges to the Atlas project IP access list and use a database user with read/write access to that database.
+
+For a fresh database, supply `ADMIN_PASSWORD` and, optionally, `ADMIN_EMAIL` in the environment where you run `npm run seed`. Run the seed once with the same portfolio `MONGODB_URI` from a host permitted by Atlas. Keep local `.env` files and any credential values out of Git.
+
+### Assignment 3 submission
+
 Run npm.cmd run submission:zip to create submission/COMP229_Assignment3_Portfolio.zip. It includes source, npm lockfiles, .env.example, and instructions, excluding dependencies, .env, Git metadata, builds, caches, logs, submission output, and reference files.
 
 Also submit submission/COMP229_Assignment3_Screenshot_Report.docx, containing 15 genuine Chrome screenshots, numbered sequentially. Mobile views are split into two readable viewport captures. Original PNGs and results are in submission/screenshots/ and submission/browser-results.json. Screenshots use a disposable demonstration database.

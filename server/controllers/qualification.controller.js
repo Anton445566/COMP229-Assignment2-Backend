@@ -17,7 +17,7 @@ const createQualification = async (req, res) => {
 };
 const updateQualification = async (req, res) => {
  try {
- const record = await Model.findByIdAndUpdate(req.params.id, { $set: fields(req.body) }, { new: true, runValidators: true });
+ const record = await Model.findByIdAndUpdate(req.params.id, { $set: fields(req.body) }, { returnDocument: 'after', runValidators: true });
  return record ? res.json(record) : res.status(404).json({ error: 'Qualification not found' });
  } catch (error) { return fail(res, error); }
 };

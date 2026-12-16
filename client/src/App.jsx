@@ -1,15 +1,18 @@
 ﻿import { Routes, Route } from 'react-router-dom';
 import Layout from './components/Layout.jsx';
 import Home from './pages/Home.jsx';
-import About from './pages/About.jsx';
-import Services from './pages/Services.jsx';
-import Records from './pages/Records.jsx';
-import RecordForm from './pages/RecordForm.jsx';
-import Account from './pages/Account.jsx';
+import { lazy, Suspense } from 'react';
 import { AuthProvider, Protected } from './Auth.jsx';
 import './App.css';
+
+const About = lazy(() => import('./pages/About.jsx'));
+const Services = lazy(() => import('./pages/Services.jsx'));
+const Records = lazy(() => import('./pages/Records.jsx'));
+const RecordForm = lazy(() => import('./pages/RecordForm.jsx'));
+const Account = lazy(() => import('./pages/Account.jsx'));
+
 export default function App() {
- return <AuthProvider><Layout><Routes>
+ return <AuthProvider><Layout><Suspense fallback={<p role="status">Loading page…</p>}><Routes>
  <Route path="/" element={<Home />} />
  <Route path="/about" element={<About />} />
  <Route path="/services" element={<Services />} />
@@ -20,5 +23,5 @@ export default function App() {
  <Route path="/signup" element={<Account key="signup" signup />} />
  <Route path="/admin/:resource/:id" element={<Protected admin><RecordForm /></Protected>} />
  <Route path="*" element={<p>Page not found.</p>} />
- </Routes></Layout></AuthProvider>;
+ </Routes></Suspense></Layout></AuthProvider>;
 }

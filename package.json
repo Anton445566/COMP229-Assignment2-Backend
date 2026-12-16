@@ -7,6 +7,7 @@
   "license": "MIT",
   "devDependencies": {
     "concurrently": "^9.0.1",
+    "cypress": "16.5.1",
     "docx": "^9.15.3",
     "nodemon": "^3.1.7",
     "playwright": "^1.65.0"
@@ -17,6 +18,7 @@
     "dev": "concurrently \"npm run dev:server\" \"npm --prefix client run dev\"",
     "build": "npm --prefix client run build",
     "test:backend": "node server/tests/backend.test.js",
+    "test:e2e": "cypress run --runner-ui",
     "test:runtime": "node server/tests/runtime-api.test.js",
     "test": "npm run test:backend && npm run test:runtime",
     "seed": "node server/scripts/seed.js",
@@ -30,7 +32,7 @@
     "express": "^4.21.0",
     "helmet": "^8.0.0",
     "jsonwebtoken": "9.0.2",
-    "mongoose": "^8.7.0"
+    "mongoose": "^9.13.6"
   },
   "engines": {
     "node": ">=22.12.0"

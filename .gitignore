@@ -10,6 +10,8 @@ submission/*
 dist/
 client/dist/
 coverage/
+client/.vitest/
+lab4-evidence/
 *.log
 
 .npm-cache/
