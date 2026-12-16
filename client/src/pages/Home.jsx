@@ -15,6 +15,7 @@ function Home() {
           This is a place to share my coursework, projects, and what I'm learning
           along the way.
         </p>
+        <p>Lab 4 automatic deployment demo is live.</p>
         <div className="page-links">
           <Link className="button" to="/about">About Me</Link>
           <Link className="button button-secondary" to="/projects">View My Projects</Link>
